@@ -75,6 +75,9 @@ export class SupabaseRepository implements AthleteRepository, Authenticator {
         'id, name, type, start_date, distance_m, moving_time_s, elapsed_time_s, elevation_gain_m, average_heartrate, max_heartrate, average_speed_mps, is_race',
       )
       .eq('athlete_id', athleteId)
+      // Runman stores a run reported by two sources (Strava and Intervals.icu)
+      // twice and marks the later copy; counting both would double its load.
+      .is('duplicate_of', null)
       .order('start_date', { ascending: false })
       .limit(options.limit ?? 2000);
 
